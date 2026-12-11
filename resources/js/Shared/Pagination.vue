@@ -16,7 +16,7 @@ defineProps({
                 v-if="link.url"
                 :href="link.url"
                 class="join-item btn btn-sm"
-                :class="link.active ? 'btn-active' : ''"
+                :class="link.active ? 'btn-active bg-primary' : ''"
                 :preserve-scroll="preserveScroll"
                 :aria-label="
                     index === 0

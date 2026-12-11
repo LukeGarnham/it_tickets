@@ -66,20 +66,24 @@ defineProps({
             </label>
         </div>
         <ul
-            class="list w-full max-w-4xl bg-base-200"
+            class="list w-full max-w-4xl bg-base-200 overflow-visible"
             :class="{
                 'rounded-box shadow-md': !isSidebar,
                 'px-1': isSidebar,
             }"
         >
-            <li v-for="ticket in tickets.data" :key="ticket.id">
+            <li
+                v-for="ticket in tickets.data"
+                :key="ticket.id"
+                class="bg-base-200 hover:shadow-xl hover:scale-102 duration-150 ease-in-out"
+            >
                 <Link
                     :href="`/tickets/${ticket.id}?page=${tickets.current_page}`"
                     :class="{
                         'active bg-primary': currentTicket?.id === ticket.id,
                         'px-1 py-2': isSidebar,
                     }"
-                    class="list-row @container hover:shadow-xl hover:scale-102 duration-150 ease-in-out"
+                    class="list-row @container"
                     preserve-scroll
                 >
                     <div class="list-col-grow">
@@ -113,7 +117,8 @@ defineProps({
         </ul>
         <div
             :class="{
-                'sticky bottom-0 bg-base-200 py-2 px-0': isSidebar,
+                'sticky bottom-0 flex justify-center items-end bg-base-200 py-2 px-0':
+                    isSidebar,
                 'mt-4': !isSidebar,
             }"
         >

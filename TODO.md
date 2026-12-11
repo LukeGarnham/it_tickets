@@ -4,8 +4,10 @@
 - ~~Fix pagination not showing on the tickets page when no ?page query string.~~
 - ~~Can pagination be dynamic so we only show some numbers (showing all 10 (or more) is cumbersome).~~
 - ~~Build a nav menu.~~
-- Create a sidebar component to display tickets.
+- ~~Create a sidebar component to display tickets.~~
 - Build a dashboard view - list all tickets on the left.
+- When searching the ticket list, retain the current page/ticket. Currently redirects to /tickets page.
+- Can the tickets sidebar sit beneath the nav bar?
 - Build views to view a ticket.
 - Build functionality to add a ticket.
 - Build functionality to edit a ticket.

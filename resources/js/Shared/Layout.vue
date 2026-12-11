@@ -15,7 +15,7 @@ html
                 <header class="sticky top-0 right-0 left-0 z-10">
                     <Nav :is-sidebar="true" />
                 </header>
-                <main>
+                <main class="my-4 md:my-6 mx-2 md:mx-4">
                     <slot></slot>
                 </main>
                 <footer></footer>
@@ -27,7 +27,7 @@ html
                     class="drawer-overlay"
                 ></label>
                 <TicketList
-                    class="grid justify-items-center bg-base-200 w-80"
+                    class="grid grid-rows-[auto_auto_1fr] h-full bg-base-200 w-80"
                     :is-sidebar="true"
                 />
             </div>
@@ -37,7 +37,7 @@ html
         <header class="sticky top-0 right-0 left-0 z-10">
             <Nav />
         </header>
-        <main>
+        <main class="my-4 md:my-6 mx-2 md:mx-4">
             <slot></slot>
         </main>
         <footer></footer>

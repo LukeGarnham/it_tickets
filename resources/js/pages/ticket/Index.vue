@@ -6,5 +6,5 @@ defineOptions({ layout: Layout });
 </script>
 
 <template>
-    <TicketList class="grid justify-items-center my-4 md:my-6 relative" />
+    <TicketList class="grid justify-items-center relative" />
 </template>
