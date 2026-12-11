@@ -44,13 +44,18 @@ class TicketController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Ticket $ticket, TicketQuery $ticketQuery)
+    public function show(Ticket $ticket, TicketQuery $ticketQuery, Request $request)
     {
         // TODO - authorise - check the authenticated user has permission to view this ticket.
+        $filters = [];
+        if ($search = $request->input('search')) {
+            $filters['search']  = $search;
+        }
         $tickets = $ticketQuery->paginate([], 10);
         return Inertia::render('ticket/Show', [
             'currentTicket' => $ticket,
-            'tickets' => $tickets
+            'tickets' => $tickets,
+			'filters' => $filters,
         ]);
     }
 

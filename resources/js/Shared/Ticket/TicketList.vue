@@ -8,6 +8,7 @@ import debounce from "lodash/debounce";
 
 const page = usePage();
 const tickets = computed(() => page.props.tickets ?? []);
+const currentTicket = computed(() => page.props.currentTicket);
 let filters = computed(() => page.props.filters ?? {});
 let search = ref(filters.value.search ?? "");
 watch(
@@ -25,43 +26,61 @@ watch(
 );
 
 defineProps({
-    currentTicket: Object,
+    isSidebar: Boolean,
 });
 </script>
 
 <template>
     <div>
-        <label class="input">
-            <svg
-                class="h-[1em] opacity-50"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-            >
-                <g
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    stroke-width="2.5"
-                    fill="none"
-                    stroke="currentColor"
+        <div
+            class="w-auto"
+            :class="{
+                'w-full sticky top-0 bg-base-200 p-2 z-10': isSidebar,
+                'mb-4': !isSidebar,
+            }"
+        >
+            <label class="input">
+                <svg
+                    class="h-[1em] opacity-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
                 >
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <path d="m21 21-4.3-4.3"></path>
-                </g>
-            </svg>
-            <input
-                v-model="search"
-                id="ticket-search"
-                type="search"
-                required
-                placeholder="Search"
-            />
-        </label>
-        <ul class="list bg-base-100 rounded-box shadow-md w-full max-w-4xl">
+                    <g
+                        stroke-linejoin="round"
+                        stroke-linecap="round"
+                        stroke-width="2.5"
+                        fill="none"
+                        stroke="currentColor"
+                    >
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </g>
+                </svg>
+                <input
+                    v-model="search"
+                    id="ticket-search"
+                    type="search"
+                    required
+                    placeholder="Search"
+                />
+            </label>
+        </div>
+        <ul
+            class="list w-full max-w-4xl bg-base-200"
+            :class="{
+                'rounded-box shadow-md': !isSidebar,
+                'px-1': isSidebar,
+            }"
+        >
             <li v-for="ticket in tickets.data" :key="ticket.id">
                 <Link
                     :href="`/tickets/${ticket.id}?page=${tickets.current_page}`"
-                    :class="{ active: currentTicket?.id === ticket.id }"
-                    class="list-row @container"
+                    :class="{
+                        'active bg-primary': currentTicket?.id === ticket.id,
+                        'px-1 py-2': isSidebar,
+                    }"
+                    class="list-row @container hover:shadow-xl hover:scale-102 duration-150 ease-in-out"
+                    preserve-scroll
                 >
                     <div class="list-col-grow">
                         <StatusBadge
@@ -69,11 +88,17 @@ defineProps({
                             :ticket-status="ticket.status"
                         />
                         <div>{{ ticket.formatted_id }}: {{ ticket.title }}</div>
-                        <div class="text-xs uppercase font-semibold opacity-60">
+                        <div
+                            class="text-xs uppercase font-semibold opacity-60"
+                            v-if="!isSidebar"
+                        >
                             {{ ticket.description_trimmed }}
                         </div>
                     </div>
-                    <div class="flex justify-end items-center gap-3">
+                    <div
+                        class="flex justify-end items-center gap-3"
+                        v-if="!isSidebar"
+                    >
                         <StatusBadge
                             class="hidden @md:block"
                             :ticket-status="ticket.status"
@@ -86,10 +111,18 @@ defineProps({
                 </Link>
             </li>
         </ul>
-        <Pagination
-            :links="tickets.links"
-            :preserveScroll="true"
-            class="mt-4 flex justify-center"
-        />
+        <div
+            :class="{
+                'sticky bottom-0 bg-base-200 py-2 px-0': isSidebar,
+                'mt-4': !isSidebar,
+            }"
+        >
+            <Pagination
+                :links="tickets.links"
+                :preserveScroll="true"
+                class="flex justify-center"
+                :class="{ 'mb-2': isSidebar }"
+            />
+        </div>
     </div>
 </template>
